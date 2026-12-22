@@ -44,5 +44,8 @@ cd ..\tests; dotnet run -c Release -- --live   # also sends one test file to the
 - `source/`: the app. `tests/`: dependency-free test runner. `docs/`: testing notes. `assets/`: icon and screenshots.
 - `shared/`: the window, theme and button code that every Windows Utility Hub tool compiles into its exe (an identical copy is in each tool's repository).
 
+## More free Windows tools
+Part of **Windows Utility Hub**: see the [full list of tools](https://github.com/tt3214/windows-utility-hub), each open source with checksummed releases.
+
 ## Licence
 [MIT](LICENSE).
