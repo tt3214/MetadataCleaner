@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>MetadataCleaner</AssemblyName>
+    <RootNamespace>MetadataCleaner</RootNamespace>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>Metadata Cleaner</Product>
+    <Description>Shows and removes hidden personal data (location, camera, author) from photos and Office files without changing the picture or the content.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="Microsoft.VisualBasic" />
+  </ItemGroup>
+  <Import Project="..\shared\Utility.props" />
+</Project>

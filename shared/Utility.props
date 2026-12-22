@@ -1,0 +1,35 @@
+<Project>
+  <!--
+    Common build settings for Windows Utility Hub WinForms utilities. Import it from a
+    utility's .csproj after setting AssemblyName, Version, Product and Description:
+
+      <Import Project="..\shared\Utility.props" />
+
+    Every utility builds to ONE standalone .exe for .NET Framework 4.8 (built into Windows 10 1903+
+    and Windows 11). The shared WinForms source (theme, status panel, base window) is compiled
+    into each exe; there is no shared DLL to ship.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <ApplicationIcon>Assets\App.ico</ApplicationIcon>
+    <ApplicationManifest>$(MSBuildThisFileDirectory)app.manifest</ApplicationManifest>
+    <Company>Windows Utility Hub</Company>
+    <Copyright>Copyright © 2026 Windows Utility Hub</Copyright>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AssemblyTitle>$(Product)</AssemblyTitle>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Security" />
+    <Compile Include="$(MSBuildThisFileDirectory)WinForms\*.cs" Link="Shared\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Assets\App.ico" LogicalName="App.ico" />
+  </ItemGroup>
+</Project>

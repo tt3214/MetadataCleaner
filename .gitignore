@@ -1,0 +1,11 @@
+# Build output
+bin/
+obj/
+.vs/
+
+# Never commit a Wi-Fi Connect settings file: it contains a (scrambled) Wi-Fi password
+*.settings
+*.settings.tmp
+
+Thumbs.db
+Desktop.ini

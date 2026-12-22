@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Dependency-free test runner for Metadata Cleaner. Compiles the app's Core
+    source files directly (no UI), so no test framework packages are needed.
+      Unit tests (synthetic files in their own temp folder): dotnet run -c Release
+      Plus a real Recycle Bin check:                         dotnet run -c Release with the argument live-flag
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>MetadataCleaner.Tests</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="Microsoft.VisualBasic" />
+    <Compile Include="..\source\Core\*.cs" Link="Core\%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
+
+
